@@ -1,0 +1,1594 @@
+{
+  "version": "0.1.0",
+  "name": "hydra",
+  "instructions": [
+    {
+      "name": "processInit",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "arg",
+                "type": {
+                  "defined": "InitializeFanoutArgs"
+                },
+                "path": "args.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "holdingAccount",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-native-account",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "membershipMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "InitializeFanoutArgs"
+          }
+        },
+        {
+          "name": "model",
+          "type": {
+            "defined": "MembershipModel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processInitForMint",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fanoutForMint",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Mint",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mintHoldingAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "bumpSeed",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "processAddMemberWallet",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "member",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipAccount",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "AddMemberArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processAddMemberNft",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipAccount",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "mintOwner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mintOwner",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "AddMemberArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetTokenMemberStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetNftMemberStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "mintOwner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mintOwner",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processWithdrawFromTokenMemberStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "WithdrawFromStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processWithdrawFromNftMemberStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "mintOwner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mintOwner",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "WithdrawFromStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetMemberTokenStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetMemberNftStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "mintOwner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mintOwner",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processRevokeMemberStake",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "processSetMemberStakeUnrestricted",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processCloseMembershipVoucher",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "processSetMemberStakeRestricted",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-config",
+              {
+                "kind": "account",
+                "type": "string",
+                "account": "Fanout",
+                "path": "fanout.name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "membershipVoucher",
+          "isMut": true,
+          "isSigner": false,
+          "pda": {
+            "seeds": [
+              "fanout-membership",
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "account": "Fanout",
+                "path": "fanout"
+              },
+              {
+                "kind": "account",
+                "type": "publicKey",
+                "path": "member"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetStakeArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processUpdateFanout",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "UpdateFanoutArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetMembershipLimit",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetMembershipLimitArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processCloseFanout",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "fanoutHoldingAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "processCloseFanoutForMint",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "fanoutForMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mintHoldingAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "processWithdrawFromFanout",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "fanoutHoldingAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "WithdrawFromFanoutArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processDepositToFanout",
+      "accounts": [
+        {
+          "name": "member",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "fanoutHoldingAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "depositAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "DepositToFanoutArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetFanoutOwner",
+      "accounts": [
+        {
+          "name": "newOwner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "processSetUpdateAuthority",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetUpdateAuthorityArgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "processSetFanoutName",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "fanout",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SetFanoutNameArgs"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Fanout",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bumpSeed",
+            "type": "u8"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "totalMembers",
+            "type": "u32"
+          },
+          {
+            "name": "model",
+            "type": {
+              "defined": "MembershipModel"
+            }
+          },
+          {
+            "name": "membershipCount",
+            "type": "u32"
+          },
+          {
+            "name": "membershipLimit",
+            "type": {
+              "option": "u32"
+            }
+          },
+          {
+            "name": "authority",
+            "type": "publicKey"
+          },
+          {
+            "name": "updateAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "holdingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "holdingMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "nativeAccount",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Membership",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bumpSeed",
+            "type": "u8"
+          },
+          {
+            "name": "fanoutPrefix",
+            "type": "string"
+          },
+          {
+            "name": "member",
+            "type": "publicKey"
+          },
+          {
+            "name": "stakeAmount",
+            "type": "u64"
+          },
+          {
+            "name": "isInitialized",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "InitializeFanoutArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MembershipModel",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Unknown"
+          },
+          {
+            "name": "Token"
+          },
+          {
+            "name": "Nft"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AddMemberArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "stakeAmount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetStakeArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "stakeAmount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawFromStakeArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "withdrawAmount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateFanoutArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "newAuthority",
+            "type": {
+              "option": "publicKey"
+            }
+          },
+          {
+            "name": "newOwner",
+            "type": {
+              "option": "publicKey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetMembershipLimitArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "membershipLimit",
+            "type": {
+              "option": "u32"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetUpdateAuthorityArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "newUpdateAuthority",
+            "type": {
+              "option": "publicKey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SetFanoutNameArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "newName",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidModel",
+      "msg": "Invalid membership model"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidNameLength",
+      "msg": "Invalid name length"
+    },
+    {
+      "code": 6002,
+      "name": "NameAlreadyExists",
+      "msg": "Name already exists"
+    },
+    {
+      "code": 6003,
+      "name": "FanoutIsFull",
+      "msg": "Fanout is full"
+    },
+    {
+      "code": 6004,
+      "name": "MembershipAlreadyExists",
+      "msg": "Membership already exists"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidAuthority",
+      "msg": "Invalid authority"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidOwner",
+      "msg": "Invalid owner"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidMembershipLimit",
+      "msg": "Invalid membership limit"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidUpdateAuthority",
+      "msg": "Invalid update authority"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidFanoutNameLength",
+      "msg": "Invalid fanout name length"
+    },
+    {
+      "code": 6010,
+      "name": "FanoutNotEmpty",
+      "msg": "Fanout is not empty"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidStakeAmount",
+      "msg": "Invalid stake amount"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidPublicKey",
+      "msg": "Invalid public key"
+    },
+    {
+      "code": 6013,
+      "name": "MembershipVoucherNotEmpty",
+      "msg": "Membership voucher is not empty"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidBump",
+      "msg": "Invalid bump"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidFanoutPrefix",
+      "msg": "Invalid fanout prefix"
+    },
+    {
+      "code": 6016,
+      "name": "CloseError",
+      "msg": "Close error"
+    },
+    {
+      "code": 6017,
+      "name": "Uninitialized",
+      "msg": "Uninitialized"
+    },
+    {
+      "code": 6018,
+      "name": "PublicKeyMismatch",
+      "msg": "Public key mismatch"
+    }
+  ]
+}

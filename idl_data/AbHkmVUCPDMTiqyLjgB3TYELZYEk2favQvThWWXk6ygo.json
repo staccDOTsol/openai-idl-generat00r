@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "name": "pump_buffer",
+  "instructions": [
+    {
+      "name": "executeBuy",
+      "accounts": [],
+      "args": [
+        {
+          "name": "amountSol",
+          "type": "u64"
+        }
+      ]
+    }
+  ]
+}

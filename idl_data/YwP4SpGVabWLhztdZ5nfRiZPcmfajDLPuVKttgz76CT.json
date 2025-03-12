@@ -1,0 +1,205 @@
+{
+  "version": "0.1.0",
+  "name": "slnd_converter",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "slndMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "saveMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sendMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "saveVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sendVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payerSaveTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payerSendTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vaultAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "state",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "stateSeed",
+          "type": "u8"
+        },
+        {
+          "name": "slndToSendRatioNumerator",
+          "type": "u64"
+        },
+        {
+          "name": "slndToSendRatioDenominator",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "convert",
+      "accounts": [
+        {
+          "name": "slndMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "saveVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sendVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payerSlndTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payerSaveTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "payerSendTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vaultAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "state",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "State",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "slndToSendRatioNumerator",
+            "type": "u64"
+          },
+          {
+            "name": "slndToSendRatioDenominator",
+            "type": "u64"
+          },
+          {
+            "name": "slndMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "saveMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "sendMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "stateSeed",
+            "type": "u8"
+          },
+          {
+            "name": "stateBump",
+            "type": "u8"
+          },
+          {
+            "name": "vaultAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "vaultAuthorityBump",
+            "type": "u8"
+          },
+          {
+            "name": "saveVault",
+            "type": "publicKey"
+          },
+          {
+            "name": "sendVault",
+            "type": "publicKey"
+          }
+        ]
+      }
+    }
+  ]
+}
