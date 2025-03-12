@@ -1,0 +1,14 @@
+{
+  "pubkey": "ComiciXuq6UDg5BWGr9fsuZ4WJFkjJAzqZJm7o7VvGZe",
+  "account": {
+    "lamports": 1141440,
+    "data": [
+      "AgAAAFl2s5G8AObWgNBRMc4kjs4utCmWS7XsQ5fDqo7Ozc1s",
+      "base64"
+    ],
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "executable": true,
+    "rentEpoch": 18446744073709551615,
+    "space": 36
+  }
+}

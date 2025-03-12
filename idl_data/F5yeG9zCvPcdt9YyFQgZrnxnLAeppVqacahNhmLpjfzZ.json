@@ -1,0 +1,92 @@
+{
+  "version": "0.1.0",
+  "name": "token_mint_example",
+  "instructions": [
+    {
+      "name": "createMintWithFrozenDefault",
+      "accounts": [
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mintAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "decimals",
+          "type": "u8"
+        },
+        {
+          "name": "freezeAuthority",
+          "type": "publicKey"
+        }
+      ]
+    }
+  ]
+}
+{
+  "version": "0.1.0",
+  "name": "token_mint_example",
+  "instructions": [
+    {
+      "name": "createMintWithFrozenDefault",
+      "accounts": [
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mintAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "decimals",
+          "type": "u8"
+        },
+        {
+          "name": "freezeAuthority",
+          "type": "publicKey"
+        }
+      ]
+    }
+  ]
+}

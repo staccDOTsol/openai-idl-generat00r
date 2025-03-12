@@ -1,0 +1,251 @@
+{
+  "version": "0.1.0",
+  "name": "code_in",
+  "instructions": [
+    {
+      "name": "userInitialize",
+      "accounts": [
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "codeAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "dbAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "sendCode",
+      "accounts": [
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "codeAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "code",
+          "type": "string"
+        },
+        {
+          "name": "beforeTx",
+          "type": "string"
+        },
+        {
+          "name": "method",
+          "type": "u8"
+        },
+        {
+          "name": "decodeBreak",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "dbCodeIn",
+      "accounts": [
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "dbAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "handle",
+          "type": "string"
+        },
+        {
+          "name": "tailTx",
+          "type": "string"
+        },
+        {
+          "name": "typeField",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "dbCodeInForFree",
+      "accounts": [
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "dbAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "handle",
+          "type": "string"
+        },
+        {
+          "name": "tailTx",
+          "type": "string"
+        },
+        {
+          "name": "typeField",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "DBaccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "handle",
+            "type": "string"
+          },
+          {
+            "name": "tailTx",
+            "type": "string"
+          },
+          {
+            "name": "typeField",
+            "type": "string"
+          },
+          {
+            "name": "offset",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CodeAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "decodeBreak",
+            "type": "u8"
+          },
+          {
+            "name": "method",
+            "type": "u8"
+          },
+          {
+            "name": "code",
+            "type": "string"
+          },
+          {
+            "name": "beforeTx",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient funds to send code."
+    },
+    {
+      "code": 6001,
+      "name": "ReceiverAccountNotFound",
+      "msg": "Receiver Account Not Found"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidWallet",
+      "msg": "Invalid wallet address."
+    },
+    {
+      "code": 6003,
+      "name": "InvalidReceiver",
+      "msg": "Invalid receiver address."
+    },
+    {
+      "code": 6004,
+      "name": "FundsNotReceived",
+      "msg": "Funds were not received by the expected wallet."
+    },
+    {
+      "code": 6005,
+      "name": "InvalidAccount",
+      "msg": "Provided code account is invalid."
+    },
+    {
+      "code": 6006,
+      "name": "InvalidCodeFormat",
+      "msg": "InvalidCodeFormat"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidInstructionData",
+      "msg": "InvalidInstructionData"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidTransfer",
+      "msg": "InvalidTransfer"
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "version": "0.1.0",
+  "name": "address_storage",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "verifiedAssociate",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "addAssociatedAddress",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "primaryAccount",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "feeReceiver",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "chain",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "removeAssociatedAddress",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "primaryAccount",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "feeReceiver",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "chain",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "verifyAssociatedAddress",
+      "accounts": [
+        {
+          "name": "verifiedAssociate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedOwner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "heroAccountCheck",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "dissociateAddress",
+      "accounts": [
+        {
+          "name": "verifiedAssociate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedAddress",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeHeroAccount",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "primaryAccount",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeVerifiedAssociate",
+      "accounts": [
+        {
+          "name": "verifiedAssociate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "associatedAddress",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "HeroAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "primaryAccount",
+            "type": "publicKey"
+          },
+          {
+            "name": "associatedAddresses",
+            "type": {
+              "vec": {
+                "defined": "AssociatedAddresses"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VerifiedAssociate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "associatedAddress",
+            "type": "publicKey"
+          },
+          {
+            "name": "primaryAccount",
+            "type": "publicKey"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "AssociatedAddresses",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "name": "chain",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "AddressAlreadyAssociated",
+      "msg": "Address is already associated."
+    },
+    {
+      "code": 6001,
+      "name": "AddressNotFound",
+      "msg": "Address not found."
+    },
+    {
+      "code": 6002,
+      "name": "PrimaryAccountNotAssociated",
+      "msg": "Primary account is not associated."
+    },
+    {
+      "code": 6003,
+      "name": "AlreadyMappedToAnotherPrimary",
+      "msg": "This associated address is already mapped to another primary account."
+    },
+    {
+      "code": 6004,
+      "name": "MappingAlreadyExists",
+      "msg": "This mapping already exists."
+    },
+    {
+      "code": 6005,
+      "name": "AccountNotVerified",
+      "msg": "Account has not been verified."
+    },
+    {
+      "code": 6006,
+      "name": "AlreadyVerified",
+      "msg": "The owner is already verified."
+    },
+    {
+      "code": 6007,
+      "name": "AlreadyInitialized",
+      "msg": "The associated owner already has a HeroAccount."
+    },
+    {
+      "code": 6008,
+      "name": "Overflow",
+      "msg": "An overflow occurred."
+    },
+    {
+      "code": 6009,
+      "name": "InvalidFeeReceiver",
+      "msg": "Invalid fee receiver provided."
+    }
+  ]
+}
+{
+  "version": "0.1.0",
+  "name": "address_storage",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "verifiedAssociate",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "addAssociatedAddress",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "primaryAccount",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "feeReceiver",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "chain",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "removeAssociatedAddress",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "primaryAccount",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "feeReceiver",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "chain",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "verifyAssociatedAddress",
+      "accounts": [
+        {
+          "name": "verifiedAssociate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedOwner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "heroAccountCheck",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "dissociateAddress",
+      "accounts": [
+        {
+          "name": "verifiedAssociate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedAddress",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeHeroAccount",
+      "accounts": [
+        {
+          "name": "heroAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "primaryAccount",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeVerifiedAssociate",
+      "accounts": [
+        {
+          "name": "verifiedAssociate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "associatedAddress",
+          "isMut": false,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "HeroAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "primaryAccount",
+            "type": "publicKey"
+          },
+          {
+            "name": "associatedAddresses",
+            "type": {
+              "vec": {
+                "defined": "AssociatedAddresses"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VerifiedAssociate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "associatedAddress",
+            "type": "publicKey"
+          },
+          {
+            "name": "primaryAccount",
+            "type": "publicKey"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "AssociatedAddresses",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "name": "chain",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "AddressAlreadyAssociated",
+      "msg": "Address is already associated."
+    },
+    {
+      "code": 6001,
+      "name": "AddressNotFound",
+      "msg": "Address not found."
+    },
+    {
+      "code": 6002,
+      "name": "PrimaryAccountNotAssociated",
+      "msg": "Primary account is not associated."
+    },
+    {
+      "code": 6003,
+      "name": "AlreadyMappedToAnotherPrimary",
+      "msg": "This associated address is already mapped to another primary account."
+    },
+    {
+      "code": 6004,
+      "name": "MappingAlreadyExists",
+      "msg": "This mapping already exists."
+    },
+    {
+      "code": 6005,
+      "name": "AccountNotVerified",
+      "msg": "Account has not been verified."
+    },
+    {
+      "code": 6006,
+      "name": "AlreadyVerified",
+      "msg": "The owner is already verified."
+    },
+    {
+      "code": 6007,
+      "name": "AlreadyInitialized",
+      "msg": "The associated owner already has a HeroAccount."
+    },
+    {
+      "code": 6008,
+      "name": "Overflow",
+      "msg": "An overflow occurred."
+    },
+    {
+      "code": 6009,
+      "name": "InvalidFeeReceiver",
+      "msg": "Invalid fee receiver provided."
+    }
+  ]
+}

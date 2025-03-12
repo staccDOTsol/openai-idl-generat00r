@@ -1,0 +1,2504 @@
+{
+  "version": "0.1.0",
+  "name": "token_launchpad",
+  "constants": [
+    {
+      "name": "PRESALE_SEED",
+      "type": "bytes",
+      "value": "[112, 114, 101, 115, 97, 108, 101]"
+    },
+    {
+      "name": "VAULT_SEED",
+      "type": "bytes",
+      "value": "[118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "TOKEN_VAULT_SEED",
+      "type": "bytes",
+      "value": "[116, 111, 107, 101, 110, 95, 118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "FACTORY_CONFIG",
+      "type": "bytes",
+      "value": "[102, 97, 99, 116, 111, 114, 121, 95, 99, 111, 110, 102, 105, 103]"
+    },
+    {
+      "name": "CONTRIBUTE_SEED",
+      "type": "bytes",
+      "value": "[99, 111, 110, 116, 114, 105, 98, 117, 116, 101]"
+    },
+    {
+      "name": "REFERRER_SEED",
+      "type": "bytes",
+      "value": "[114, 101, 102, 101, 114, 114, 101, 114]"
+    },
+    {
+      "name": "FACTORY_PROGRAM_ID",
+      "type": "publicKey",
+      "value": "pubkey ! (\"2e52Hn9bP9B1wJ6Ehy6T9y9Fmzd33poU3tSoCySYyqmj\")"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "initializePresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "feeCollector",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryPda",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "presaleConfig",
+          "type": {
+            "defined": "PresaleParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initializeVaults",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryPda",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "contribute",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "contributeAffiliate",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "affiliateReferrerState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "referrer",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "finalizePresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "feeCollector",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancelPresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdrawUnsoldTokens",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claimTokens",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "refundContributors",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdrawAffiliateCommission",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "affiliateReferrerState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "proxyInitialize",
+      "docs": [
+        "Will be called only in a transaction after the finalize_presale instruction"
+      ],
+      "accounts": [
+        {
+          "name": "cpSwapProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "creator",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Address paying to create the pool. Can be anyone"
+          ]
+        },
+        {
+          "name": "ammConfig",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Which config the pool belongs to."
+          ]
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token_0 mint, the key must smaller then token_1 mint."
+          ]
+        },
+        {
+          "name": "token1Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token_1 mint, the key must grater then token_0 mint."
+          ]
+        },
+        {
+          "name": "lpMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorToken0",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "payer token0 account"
+          ]
+        },
+        {
+          "name": "creatorToken1",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "creator token1 account"
+          ]
+        },
+        {
+          "name": "creatorLpToken",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "createPoolFee",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "create pool fee account"
+          ]
+        },
+        {
+          "name": "observationState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Program to create mint account and mint tokens"
+          ]
+        },
+        {
+          "name": "token0Program",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Spl token program or token program 2022"
+          ]
+        },
+        {
+          "name": "token1Program",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Spl token program or token program 2022"
+          ]
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Program to create an ATA for receiving position NFT"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "To create a new program account"
+          ]
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Sysvar for program account"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "initAmount0",
+          "type": "u64"
+        },
+        {
+          "name": "initAmount1",
+          "type": "u64"
+        },
+        {
+          "name": "openTime",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "proxyDeposit",
+      "accounts": [
+        {
+          "name": "cpSwapProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Pays to mint the position"
+          ]
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerLpToken",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Owner lp tokan account"
+          ]
+        },
+        {
+          "name": "token0Account",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The payer's token account for token_0"
+          ]
+        },
+        {
+          "name": "token1Account",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The payer's token account for token_1"
+          ]
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The address that holds pool tokens for token_0"
+          ]
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The address that holds pool tokens for token_1"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "token Program"
+          ]
+        },
+        {
+          "name": "tokenProgram2022",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token program 2022"
+          ]
+        },
+        {
+          "name": "vault0Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "The mint of token_0 vault"
+          ]
+        },
+        {
+          "name": "vault1Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "The mint of token_1 vault"
+          ]
+        },
+        {
+          "name": "lpMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lp token mint"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "lpTokenAmount",
+          "type": "u64"
+        },
+        {
+          "name": "maximumToken0Amount",
+          "type": "u64"
+        },
+        {
+          "name": "maximumToken1Amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PresaleState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "token",
+            "type": "publicKey"
+          },
+          {
+            "name": "tokenPrice",
+            "type": "u64"
+          },
+          {
+            "name": "hardCap",
+            "type": "u64"
+          },
+          {
+            "name": "softCap",
+            "type": "u64"
+          },
+          {
+            "name": "minContribution",
+            "type": "u64"
+          },
+          {
+            "name": "maxContribution",
+            "type": "u64"
+          },
+          {
+            "name": "totalRaised",
+            "type": "u64"
+          },
+          {
+            "name": "startTime",
+            "type": "i64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "presaleEnded",
+            "type": "bool"
+          },
+          {
+            "name": "presaleCanceled",
+            "type": "bool"
+          },
+          {
+            "name": "presaleRefund",
+            "type": "bool"
+          },
+          {
+            "name": "isInit",
+            "type": "bool"
+          },
+          {
+            "name": "listingRate",
+            "type": "u64"
+          },
+          {
+            "name": "liquidityLockTime",
+            "type": "i64"
+          },
+          {
+            "name": "liquidityBp",
+            "type": "u16"
+          },
+          {
+            "name": "serviceFee",
+            "type": "u16"
+          },
+          {
+            "name": "refundType",
+            "type": {
+              "defined": "RefundType"
+            }
+          },
+          {
+            "name": "listingOpt",
+            "type": {
+              "defined": "ListingOpt"
+            }
+          },
+          {
+            "name": "liquidityType",
+            "type": {
+              "defined": "LiquidityType"
+            }
+          },
+          {
+            "name": "feeCollector",
+            "type": "publicKey"
+          },
+          {
+            "name": "identifier",
+            "type": "string"
+          },
+          {
+            "name": "affiliateEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "totalRefAmount",
+            "type": "u64"
+          },
+          {
+            "name": "commissionRate",
+            "type": "u16"
+          },
+          {
+            "name": "totalRefCount",
+            "type": "u64"
+          },
+          {
+            "name": "totalTokensSold",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ContributionState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "contributor",
+            "type": "publicKey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "tokensPurchased",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AffiliateReferrerState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "referrer",
+            "type": "publicKey"
+          },
+          {
+            "name": "totalSale",
+            "type": "u64"
+          },
+          {
+            "name": "isRewardClaimed",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "PresaleParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tokenPrice",
+            "type": "u64"
+          },
+          {
+            "name": "hardCap",
+            "type": "u64"
+          },
+          {
+            "name": "softCap",
+            "type": "u64"
+          },
+          {
+            "name": "minContribution",
+            "type": "u64"
+          },
+          {
+            "name": "maxContribution",
+            "type": "u64"
+          },
+          {
+            "name": "startTime",
+            "type": "i64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "listingRate",
+            "type": "u64"
+          },
+          {
+            "name": "liquidityLockTime",
+            "type": "i64"
+          },
+          {
+            "name": "liquidityBp",
+            "type": "u16"
+          },
+          {
+            "name": "serviceFee",
+            "type": "u16"
+          },
+          {
+            "name": "refundType",
+            "type": {
+              "defined": "RefundType"
+            }
+          },
+          {
+            "name": "listingOpt",
+            "type": {
+              "defined": "ListingOpt"
+            }
+          },
+          {
+            "name": "liquidityType",
+            "type": {
+              "defined": "LiquidityType"
+            }
+          },
+          {
+            "name": "identifier",
+            "type": "string"
+          },
+          {
+            "name": "affiliateEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "commissionRate",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RefundType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Refund"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListingOpt",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Auto"
+          },
+          {
+            "name": "Manual"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Lock"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "TokensPurchased",
+      "fields": [
+        {
+          "name": "purchaser",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "presale",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "PresaleFinalized",
+      "fields": [
+        {
+          "name": "success",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "PresaleCanceled",
+      "fields": [
+        {
+          "name": "success",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TokensClaimed",
+      "fields": [
+        {
+          "name": "claimer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "CommissionWithdrawn",
+      "fields": [
+        {
+          "name": "referrer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "PresaleNotActive",
+      "msg": "Presale is not active"
+    },
+    {
+      "code": 6001,
+      "name": "PresaleEnded",
+      "msg": "Presale has ended"
+    },
+    {
+      "code": 6002,
+      "name": "ContributionNotWithinLimits",
+      "msg": "Contribution not within limits"
+    },
+    {
+      "code": 6003,
+      "name": "ExceedsHardCap",
+      "msg": "Exceeds hard cap"
+    },
+    {
+      "code": 6004,
+      "name": "PresaleNotEnded",
+      "msg": "Presale not ended"
+    },
+    {
+      "code": 6005,
+      "name": "PresaleNotFinalized",
+      "msg": "Presale not finalized"
+    },
+    {
+      "code": 6006,
+      "name": "PresaleCanceled",
+      "msg": "Presale canceled"
+    },
+    {
+      "code": 6007,
+      "name": "PresaleRefund",
+      "msg": "Presale canceled"
+    },
+    {
+      "code": 6008,
+      "name": "NoTokensToClaim",
+      "msg": "No tokens to claim"
+    },
+    {
+      "code": 6009,
+      "name": "PresaleNotRefunded",
+      "msg": "Presale is not refunded"
+    },
+    {
+      "code": 6010,
+      "name": "Unauthorized",
+      "msg": "not authorized"
+    },
+    {
+      "code": 6011,
+      "name": "PresaleEndedOrCanceled",
+      "msg": "Presale not ended or canceled"
+    },
+    {
+      "code": 6012,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient Funds"
+    },
+    {
+      "code": 6013,
+      "name": "Invalid",
+      "msg": "Invalid"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidReferrer",
+      "msg": "Invalid referrer"
+    },
+    {
+      "code": 6015,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic Overflow"
+    }
+  ]
+}
+{
+  "version": "0.1.0",
+  "name": "token_launchpad",
+  "constants": [
+    {
+      "name": "PRESALE_SEED",
+      "type": "bytes",
+      "value": "[112, 114, 101, 115, 97, 108, 101]"
+    },
+    {
+      "name": "VAULT_SEED",
+      "type": "bytes",
+      "value": "[118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "TOKEN_VAULT_SEED",
+      "type": "bytes",
+      "value": "[116, 111, 107, 101, 110, 95, 118, 97, 117, 108, 116]"
+    },
+    {
+      "name": "FACTORY_CONFIG",
+      "type": "bytes",
+      "value": "[102, 97, 99, 116, 111, 114, 121, 95, 99, 111, 110, 102, 105, 103]"
+    },
+    {
+      "name": "CONTRIBUTE_SEED",
+      "type": "bytes",
+      "value": "[99, 111, 110, 116, 114, 105, 98, 117, 116, 101]"
+    },
+    {
+      "name": "REFERRER_SEED",
+      "type": "bytes",
+      "value": "[114, 101, 102, 101, 114, 114, 101, 114]"
+    },
+    {
+      "name": "FACTORY_PROGRAM_ID",
+      "type": "publicKey",
+      "value": "pubkey ! (\"2e52Hn9bP9B1wJ6Ehy6T9y9Fmzd33poU3tSoCySYyqmj\")"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "initializePresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "feeCollector",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryPda",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "presaleConfig",
+          "type": {
+            "defined": "PresaleParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initializeVaults",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryPda",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "contribute",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "contributeAffiliate",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "affiliateReferrerState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "referrer",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "finalizePresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "feeCollector",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancelPresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdrawUnsoldTokens",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claimTokens",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "refundContributors",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contribution",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdrawAffiliateCommission",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "affiliateReferrerState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "proxyInitialize",
+      "docs": [
+        "Will be called only in a transaction after the finalize_presale instruction"
+      ],
+      "accounts": [
+        {
+          "name": "cpSwapProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "creator",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Address paying to create the pool. Can be anyone"
+          ]
+        },
+        {
+          "name": "ammConfig",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Which config the pool belongs to."
+          ]
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token_0 mint, the key must smaller then token_1 mint."
+          ]
+        },
+        {
+          "name": "token1Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token_1 mint, the key must grater then token_0 mint."
+          ]
+        },
+        {
+          "name": "lpMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorToken0",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "payer token0 account"
+          ]
+        },
+        {
+          "name": "creatorToken1",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "creator token1 account"
+          ]
+        },
+        {
+          "name": "creatorLpToken",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "createPoolFee",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "create pool fee account"
+          ]
+        },
+        {
+          "name": "observationState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Program to create mint account and mint tokens"
+          ]
+        },
+        {
+          "name": "token0Program",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Spl token program or token program 2022"
+          ]
+        },
+        {
+          "name": "token1Program",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Spl token program or token program 2022"
+          ]
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Program to create an ATA for receiving position NFT"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "To create a new program account"
+          ]
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Sysvar for program account"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "initAmount0",
+          "type": "u64"
+        },
+        {
+          "name": "initAmount1",
+          "type": "u64"
+        },
+        {
+          "name": "openTime",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "proxyDeposit",
+      "accounts": [
+        {
+          "name": "cpSwapProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Pays to mint the position"
+          ]
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerLpToken",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Owner lp tokan account"
+          ]
+        },
+        {
+          "name": "token0Account",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The payer's token account for token_0"
+          ]
+        },
+        {
+          "name": "token1Account",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The payer's token account for token_1"
+          ]
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The address that holds pool tokens for token_0"
+          ]
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "The address that holds pool tokens for token_1"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "token Program"
+          ]
+        },
+        {
+          "name": "tokenProgram2022",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Token program 2022"
+          ]
+        },
+        {
+          "name": "vault0Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "The mint of token_0 vault"
+          ]
+        },
+        {
+          "name": "vault1Mint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "The mint of token_1 vault"
+          ]
+        },
+        {
+          "name": "lpMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lp token mint"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "lpTokenAmount",
+          "type": "u64"
+        },
+        {
+          "name": "maximumToken0Amount",
+          "type": "u64"
+        },
+        {
+          "name": "maximumToken1Amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PresaleState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "token",
+            "type": "publicKey"
+          },
+          {
+            "name": "tokenPrice",
+            "type": "u64"
+          },
+          {
+            "name": "hardCap",
+            "type": "u64"
+          },
+          {
+            "name": "softCap",
+            "type": "u64"
+          },
+          {
+            "name": "minContribution",
+            "type": "u64"
+          },
+          {
+            "name": "maxContribution",
+            "type": "u64"
+          },
+          {
+            "name": "totalRaised",
+            "type": "u64"
+          },
+          {
+            "name": "startTime",
+            "type": "i64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "presaleEnded",
+            "type": "bool"
+          },
+          {
+            "name": "presaleCanceled",
+            "type": "bool"
+          },
+          {
+            "name": "presaleRefund",
+            "type": "bool"
+          },
+          {
+            "name": "isInit",
+            "type": "bool"
+          },
+          {
+            "name": "listingRate",
+            "type": "u64"
+          },
+          {
+            "name": "liquidityLockTime",
+            "type": "i64"
+          },
+          {
+            "name": "liquidityBp",
+            "type": "u16"
+          },
+          {
+            "name": "serviceFee",
+            "type": "u16"
+          },
+          {
+            "name": "refundType",
+            "type": {
+              "defined": "RefundType"
+            }
+          },
+          {
+            "name": "listingOpt",
+            "type": {
+              "defined": "ListingOpt"
+            }
+          },
+          {
+            "name": "liquidityType",
+            "type": {
+              "defined": "LiquidityType"
+            }
+          },
+          {
+            "name": "feeCollector",
+            "type": "publicKey"
+          },
+          {
+            "name": "identifier",
+            "type": "string"
+          },
+          {
+            "name": "affiliateEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "totalRefAmount",
+            "type": "u64"
+          },
+          {
+            "name": "commissionRate",
+            "type": "u16"
+          },
+          {
+            "name": "totalRefCount",
+            "type": "u64"
+          },
+          {
+            "name": "totalTokensSold",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ContributionState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "contributor",
+            "type": "publicKey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "tokensPurchased",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AffiliateReferrerState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "referrer",
+            "type": "publicKey"
+          },
+          {
+            "name": "totalSale",
+            "type": "u64"
+          },
+          {
+            "name": "isRewardClaimed",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "PresaleParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tokenPrice",
+            "type": "u64"
+          },
+          {
+            "name": "hardCap",
+            "type": "u64"
+          },
+          {
+            "name": "softCap",
+            "type": "u64"
+          },
+          {
+            "name": "minContribution",
+            "type": "u64"
+          },
+          {
+            "name": "maxContribution",
+            "type": "u64"
+          },
+          {
+            "name": "startTime",
+            "type": "i64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "listingRate",
+            "type": "u64"
+          },
+          {
+            "name": "liquidityLockTime",
+            "type": "i64"
+          },
+          {
+            "name": "liquidityBp",
+            "type": "u16"
+          },
+          {
+            "name": "serviceFee",
+            "type": "u16"
+          },
+          {
+            "name": "refundType",
+            "type": {
+              "defined": "RefundType"
+            }
+          },
+          {
+            "name": "listingOpt",
+            "type": {
+              "defined": "ListingOpt"
+            }
+          },
+          {
+            "name": "liquidityType",
+            "type": {
+              "defined": "LiquidityType"
+            }
+          },
+          {
+            "name": "identifier",
+            "type": "string"
+          },
+          {
+            "name": "affiliateEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "commissionRate",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RefundType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Refund"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListingOpt",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Auto"
+          },
+          {
+            "name": "Manual"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Lock"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "TokensPurchased",
+      "fields": [
+        {
+          "name": "purchaser",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "presale",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "PresaleFinalized",
+      "fields": [
+        {
+          "name": "success",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "PresaleCanceled",
+      "fields": [
+        {
+          "name": "success",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TokensClaimed",
+      "fields": [
+        {
+          "name": "claimer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "CommissionWithdrawn",
+      "fields": [
+        {
+          "name": "referrer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "PresaleNotActive",
+      "msg": "Presale is not active"
+    },
+    {
+      "code": 6001,
+      "name": "PresaleEnded",
+      "msg": "Presale has ended"
+    },
+    {
+      "code": 6002,
+      "name": "ContributionNotWithinLimits",
+      "msg": "Contribution not within limits"
+    },
+    {
+      "code": 6003,
+      "name": "ExceedsHardCap",
+      "msg": "Exceeds hard cap"
+    },
+    {
+      "code": 6004,
+      "name": "PresaleNotEnded",
+      "msg": "Presale not ended"
+    },
+    {
+      "code": 6005,
+      "name": "PresaleNotFinalized",
+      "msg": "Presale not finalized"
+    },
+    {
+      "code": 6006,
+      "name": "PresaleCanceled",
+      "msg": "Presale canceled"
+    },
+    {
+      "code": 6007,
+      "name": "PresaleRefund",
+      "msg": "Presale canceled"
+    },
+    {
+      "code": 6008,
+      "name": "NoTokensToClaim",
+      "msg": "No tokens to claim"
+    },
+    {
+      "code": 6009,
+      "name": "PresaleNotRefunded",
+      "msg": "Presale is not refunded"
+    },
+    {
+      "code": 6010,
+      "name": "Unauthorized",
+      "msg": "not authorized"
+    },
+    {
+      "code": 6011,
+      "name": "PresaleEndedOrCanceled",
+      "msg": "Presale not ended or canceled"
+    },
+    {
+      "code": 6012,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient Funds"
+    },
+    {
+      "code": 6013,
+      "name": "Invalid",
+      "msg": "Invalid"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidReferrer",
+      "msg": "Invalid referrer"
+    },
+    {
+      "code": 6015,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic Overflow"
+    }
+  ]
+}

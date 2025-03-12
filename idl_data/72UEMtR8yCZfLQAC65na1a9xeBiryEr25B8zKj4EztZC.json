@@ -1,0 +1,819 @@
+{
+  "version": "0.0.7",
+  "name": "ethereum_ledger_on_solana",
+  "constants": [
+    {
+      "name": "SEED_PROGRAM_CONFIG",
+      "type": "bytes",
+      "value": "[112, 114, 111, 103, 114, 97, 109, 95, 99, 111, 110, 102, 105, 103]"
+    },
+    {
+      "name": "SEED_LEDGER_INFO",
+      "type": "bytes",
+      "value": "[108, 101, 100, 103, 101, 114, 95, 105, 110, 102, 111]"
+    },
+    {
+      "name": "SEED_ORDER_TRACKER",
+      "type": "bytes",
+      "value": "[111, 114, 100, 101, 114, 95, 116, 114, 97, 99, 107, 101, 114]"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "getVersion",
+      "accounts": [],
+      "args": [],
+      "returns": "string"
+    },
+    {
+      "name": "parseSignature",
+      "accounts": [
+        {
+          "name": "sender",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "instructions",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "getLedgerAddress",
+      "accounts": [
+        {
+          "name": "ledgerInfo",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "ethereumAddress",
+          "type": {
+            "array": [
+              "u8",
+              20
+            ]
+          }
+        }
+      ],
+      "returns": "publicKey"
+    },
+    {
+      "name": "initializeProgramConfig",
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "programData",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "upgradeAuthority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "updateProgramConfig",
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "newAdmin",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "minNonceEpochSeconds",
+          "type": {
+            "option": "u32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "upgradeProgramConfig",
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "verifiedWithdrawWithReplayProtection",
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "ledgerInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "orderTracker",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sender",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "destinationAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "instructions",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "sigData",
+          "type": {
+            "defined": "SpotOrderSigData"
+          }
+        },
+        {
+          "name": "auxData",
+          "type": {
+            "defined": "SpotOrderAuxData"
+          }
+        }
+      ]
+    },
+    {
+      "name": "verifiedDepositWithReplayProtection",
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "ledgerInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "orderTracker",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sender",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "instructions",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "sigData",
+          "type": {
+            "defined": "SpotOrderSigData"
+          }
+        },
+        {
+          "name": "auxData",
+          "type": {
+            "defined": "SpotOrderAuxData"
+          }
+        }
+      ]
+    },
+    {
+      "name": "verifySpotOrderWithReplayProtection",
+      "accounts": [
+        {
+          "name": "programConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "ledgerInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "orderTracker",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sender",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "instructions",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "sigData",
+          "type": {
+            "defined": "SpotOrderSigData"
+          }
+        },
+        {
+          "name": "auxData",
+          "type": {
+            "defined": "SpotOrderAuxData"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initializeAccounts",
+      "accounts": [
+        {
+          "name": "ledgerInfo",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sender",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "userEthereumAddress",
+          "type": {
+            "array": [
+              "u8",
+              20
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "echo",
+      "accounts": [],
+      "args": [
+        {
+          "name": "sigData",
+          "type": {
+            "defined": "SpotOrderSigData"
+          }
+        },
+        {
+          "name": "auxData",
+          "type": {
+            "defined": "SpotOrderAuxData"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LedgerInfo",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ethereumAddress",
+            "type": {
+              "array": [
+                "u8",
+                20
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderTracker",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "publicKey"
+          },
+          {
+            "name": "orderId",
+            "type": "u128"
+          },
+          {
+            "name": "nonceEpochSeconds",
+            "type": "u32"
+          },
+          {
+            "name": "targetQuantity",
+            "type": "u128"
+          },
+          {
+            "name": "filledQuantity",
+            "type": "u128"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProgramConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "publicKey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "minNonceEpochSeconds",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "SpotOrderSigData",
+      "docs": [
+        "Spot order message type containing order details."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": {
+              "array": [
+                "u8",
+                20
+              ]
+            }
+          },
+          {
+            "name": "subaccountId",
+            "type": "u64"
+          },
+          {
+            "name": "chainId",
+            "type": "u64"
+          },
+          {
+            "name": "baseAddress",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "quoteAddress",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "limitPrice",
+            "type": "u128"
+          },
+          {
+            "name": "expiration",
+            "type": "u64"
+          },
+          {
+            "name": "size",
+            "type": "i128"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "swapType",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SpotOrderAuxData",
+      "docs": [
+        "Spot order message type containing order details"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "orderId",
+            "type": "u128"
+          },
+          {
+            "name": "fixedTokenQty",
+            "type": "i128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Encodable",
+      "docs": [
+        "Data that can be encoded according to EIP-712 rules"
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "String",
+            "fields": [
+              "string"
+            ]
+          },
+          {
+            "name": "Bytes",
+            "fields": [
+              "bytes"
+            ]
+          },
+          {
+            "name": "Address",
+            "fields": [
+              {
+                "array": [
+                  "u8",
+                  20
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SolanaAddress",
+            "fields": [
+              {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Bool",
+            "fields": [
+              "bool"
+            ]
+          },
+          {
+            "name": "Int8",
+            "fields": [
+              "i8"
+            ]
+          },
+          {
+            "name": "Int16",
+            "fields": [
+              "i16"
+            ]
+          },
+          {
+            "name": "Int32",
+            "fields": [
+              "i32"
+            ]
+          },
+          {
+            "name": "Int64",
+            "fields": [
+              "i64"
+            ]
+          },
+          {
+            "name": "Int128",
+            "fields": [
+              "i128"
+            ]
+          },
+          {
+            "name": "Uint8",
+            "fields": [
+              "u8"
+            ]
+          },
+          {
+            "name": "Uint16",
+            "fields": [
+              "u16"
+            ]
+          },
+          {
+            "name": "Uint32",
+            "fields": [
+              "u32"
+            ]
+          },
+          {
+            "name": "Uint64",
+            "fields": [
+              "u64"
+            ]
+          },
+          {
+            "name": "Uint128",
+            "fields": [
+              "u128"
+            ]
+          },
+          {
+            "name": "Uint256AsBytes",
+            "fields": [
+              {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Array",
+            "fields": [
+              {
+                "vec": {
+                  "defined": "Encodable"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Struct",
+            "fields": [
+              {
+                "defined": "HashMap<String,Encodable>"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CustomError",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "InvalidSignature"
+          },
+          {
+            "name": "InvalidMessage"
+          },
+          {
+            "name": "OrderAlreadyFulfilled"
+          },
+          {
+            "name": "OrderStaleNonce"
+          },
+          {
+            "name": "OverflowQuantity"
+          },
+          {
+            "name": "UnexpectedFillQuantity"
+          },
+          {
+            "name": "UnexpectedMintAccount"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TypeName",
+      "docs": [
+        "Enum representing the different type names"
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "SpotEntry"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SignaturedStructs",
+      "docs": [
+        "Enum defining all possible message types that can be signed and verified"
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "SpotOrder",
+            "fields": [
+              {
+                "defined": "SpotOrderSigData"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidType",
+      "msg": "Invalid type definition"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidDomain",
+      "msg": "Invalid domain parameters - must specify at least one domain field"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidJson",
+      "msg": "Invalid JSON data"
+    },
+    {
+      "code": 6003,
+      "name": "MissingField",
+      "msg": "Missing required field"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidValue",
+      "msg": "Invalid value for field"
+    },
+    {
+      "code": 6005,
+      "name": "ValidationFailed",
+      "msg": "Validation failed"
+    }
+  ]
+}

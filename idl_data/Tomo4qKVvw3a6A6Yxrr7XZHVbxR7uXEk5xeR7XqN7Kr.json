@@ -1,0 +1,1357 @@
+{
+  "version": "0.1.0",
+  "name": "tomo_swap",
+  "constants": [
+    {
+      "name": "SEED_SA",
+      "type": "bytes",
+      "value": "[116, 111, 109, 111, 95, 115, 97]"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "swap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "swap2",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSplSwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "CommissionSwapArgs"
+          }
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSplSwap2",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "CommissionSwapArgs"
+          }
+        },
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSolSwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "CommissionSwapArgs"
+          }
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSolSwap2",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "CommissionSwapArgs"
+          }
+        },
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "fromSwapLog",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "bridgeProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "token2022Program",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "bridgeToArgs",
+          "type": {
+            "defined": "BridgeToArgs"
+          }
+        },
+        {
+          "name": "offset",
+          "type": "u8"
+        },
+        {
+          "name": "len",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "proxySwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "saAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "sourceTokenSa",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "destinationTokenSa",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "sourceTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSolProxySwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "saAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "sourceTokenSa",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "destinationTokenSa",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "sourceTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "commissionRate",
+          "type": "u16"
+        },
+        {
+          "name": "commissionDirection",
+          "type": "bool"
+        },
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSplProxySwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "saAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "sourceTokenSa",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "destinationTokenSa",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "sourceTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "data",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "commissionRate",
+          "type": "u16"
+        },
+        {
+          "name": "commissionDirection",
+          "type": "bool"
+        },
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "commissionSolFromSwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "bridgeProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "token2022Program",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionAccount",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "commissionRate",
+          "type": "u16"
+        },
+        {
+          "name": "bridgeToArgs",
+          "type": {
+            "defined": "BridgeToArgs"
+          }
+        },
+        {
+          "name": "offset",
+          "type": "u8"
+        },
+        {
+          "name": "len",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "commissionSplFromSwap",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "sourceTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "destinationTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "sourceMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "destinationMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "bridgeProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "token2022Program",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "commissionTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": "SwapArgs"
+          }
+        },
+        {
+          "name": "commissionRate",
+          "type": "u16"
+        },
+        {
+          "name": "bridgeToArgs",
+          "type": {
+            "defined": "BridgeToArgs"
+          }
+        },
+        {
+          "name": "offset",
+          "type": "u8"
+        },
+        {
+          "name": "len",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CommissionSwapArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amountIn",
+            "type": "u64"
+          },
+          {
+            "name": "expectAmountOut",
+            "type": "u64"
+          },
+          {
+            "name": "minReturn",
+            "type": "u64"
+          },
+          {
+            "name": "amounts",
+            "type": {
+              "vec": "u64"
+            }
+          },
+          {
+            "name": "routes",
+            "type": {
+              "vec": {
+                "vec": {
+                  "defined": "Route"
+                }
+              }
+            }
+          },
+          {
+            "name": "commissionRate",
+            "type": "u16"
+          },
+          {
+            "name": "commissionDirection",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dex",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "SplTokenSwap"
+          },
+          {
+            "name": "StableSwap"
+          },
+          {
+            "name": "Whirlpool"
+          },
+          {
+            "name": "MeteoraDynamicpool"
+          },
+          {
+            "name": "RaydiumSwap"
+          },
+          {
+            "name": "RaydiumStableSwap"
+          },
+          {
+            "name": "RaydiumClmmSwap"
+          },
+          {
+            "name": "AldrinExchangeV1"
+          },
+          {
+            "name": "AldrinExchangeV2"
+          },
+          {
+            "name": "LifinityV1"
+          },
+          {
+            "name": "LifinityV2"
+          },
+          {
+            "name": "RaydiumClmmSwapV2"
+          },
+          {
+            "name": "FluxBeam"
+          },
+          {
+            "name": "MeteoraDlmm"
+          },
+          {
+            "name": "RaydiumCpmmSwap"
+          },
+          {
+            "name": "OpenBookV2"
+          },
+          {
+            "name": "WhirlpoolV2"
+          },
+          {
+            "name": "Phoenix"
+          },
+          {
+            "name": "ObricV2"
+          },
+          {
+            "name": "SanctumAddLiq"
+          },
+          {
+            "name": "SanctumRemoveLiq"
+          },
+          {
+            "name": "SanctumNonWsolSwap"
+          },
+          {
+            "name": "SanctumWsolSwap"
+          },
+          {
+            "name": "PumpfunBuy"
+          },
+          {
+            "name": "PumpfunSell"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Route",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "dexes",
+            "type": {
+              "vec": {
+                "defined": "Dex"
+              }
+            }
+          },
+          {
+            "name": "weights",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SwapArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amountIn",
+            "type": "u64"
+          },
+          {
+            "name": "expectAmountOut",
+            "type": "u64"
+          },
+          {
+            "name": "minReturn",
+            "type": "u64"
+          },
+          {
+            "name": "amounts",
+            "type": {
+              "vec": "u64"
+            }
+          },
+          {
+            "name": "routes",
+            "type": {
+              "vec": {
+                "vec": {
+                  "defined": "Route"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdaptorID",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Bridge0"
+          },
+          {
+            "name": "Bridge1"
+          },
+          {
+            "name": "Bridge2"
+          },
+          {
+            "name": "Bridge3"
+          },
+          {
+            "name": "Bridge4"
+          },
+          {
+            "name": "Bridge5"
+          },
+          {
+            "name": "Bridge6"
+          },
+          {
+            "name": "Bridge7"
+          },
+          {
+            "name": "Bridge8"
+          },
+          {
+            "name": "Bridge9"
+          },
+          {
+            "name": "Bridge10"
+          },
+          {
+            "name": "Bridge11"
+          },
+          {
+            "name": "Bridge12"
+          },
+          {
+            "name": "Bridge13"
+          },
+          {
+            "name": "Bridge14"
+          },
+          {
+            "name": "Bridge15"
+          },
+          {
+            "name": "Bridge16"
+          },
+          {
+            "name": "Bridge17"
+          },
+          {
+            "name": "Cctp"
+          },
+          {
+            "name": "Bridge19"
+          },
+          {
+            "name": "Bridge20"
+          },
+          {
+            "name": "Wormhole"
+          },
+          {
+            "name": "Meson"
+          },
+          {
+            "name": "Bridge23"
+          },
+          {
+            "name": "Bridge24"
+          },
+          {
+            "name": "Bridge25"
+          },
+          {
+            "name": "Bridge26"
+          },
+          {
+            "name": "Bridge27"
+          },
+          {
+            "name": "Bridge28"
+          },
+          {
+            "name": "Bridge29"
+          },
+          {
+            "name": "Bridge30"
+          },
+          {
+            "name": "Bridge31"
+          },
+          {
+            "name": "Bridge32"
+          },
+          {
+            "name": "Bridge33"
+          },
+          {
+            "name": "Debridgedln"
+          },
+          {
+            "name": "Bridge35"
+          },
+          {
+            "name": "Bridge36"
+          },
+          {
+            "name": "Bridge37"
+          },
+          {
+            "name": "Bridge38"
+          },
+          {
+            "name": "Bridge39"
+          },
+          {
+            "name": "Bridge40"
+          },
+          {
+            "name": "Allbridge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BridgeToArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "adaptorId",
+            "type": {
+              "defined": "AdaptorID"
+            }
+          },
+          {
+            "name": "to",
+            "type": "bytes"
+          },
+          {
+            "name": "orderId",
+            "type": "u64"
+          },
+          {
+            "name": "toChainId",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "swapType",
+            "type": {
+              "defined": "SwapType"
+            }
+          },
+          {
+            "name": "data",
+            "type": "bytes"
+          },
+          {
+            "name": "extData",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SwapType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "BRIDGE"
+          },
+          {
+            "name": "SWAPANDBRIDGE"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "SwapEvent",
+      "fields": [
+        {
+          "name": "dex",
+          "type": {
+            "defined": "Dex"
+          },
+          "index": false
+        },
+        {
+          "name": "amountIn",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "amountOut",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "TooManyHops",
+      "msg": "Too many hops"
+    },
+    {
+      "code": 6001,
+      "name": "MinReturnNotReached",
+      "msg": "Min return not reached"
+    },
+    {
+      "code": 6002,
+      "name": "AmountInMustBeGreaterThanZero",
+      "msg": "amount_in must be greater than 0"
+    },
+    {
+      "code": 6003,
+      "name": "MinReturnMustBeGreaterThanZero",
+      "msg": "min_return must be greater than 0"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidExpectAmountOut",
+      "msg": "invalid expect amount out"
+    },
+    {
+      "code": 6005,
+      "name": "AmountsAndRoutesMustHaveTheSameLength",
+      "msg": "amounts and routes must have the same length"
+    },
+    {
+      "code": 6006,
+      "name": "TotalAmountsMustBeEqualToAmountIn",
+      "msg": "total_amounts must be equal to amount_in"
+    },
+    {
+      "code": 6007,
+      "name": "DexesAndWeightsMustHaveTheSameLength",
+      "msg": "dexes and weights must have the same length"
+    },
+    {
+      "code": 6008,
+      "name": "WeightsMustSumTo100",
+      "msg": "weights must sum to 100"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidSourceTokenAccount",
+      "msg": "Invalid source token account"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidDestinationTokenAccount",
+      "msg": "Invalid destination token account"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidCommissionRate",
+      "msg": "Invalid commission rate"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidCommissionTokenAccount",
+      "msg": "Invalid commission token account"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidAccountsLength",
+      "msg": "Invalid accounts length"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidHopAccounts",
+      "msg": "Invalid hop accounts"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidHopFromAccount",
+      "msg": "Invalid hop from account"
+    },
+    {
+      "code": 6016,
+      "name": "SwapAuthorityIsNotSigner",
+      "msg": "Swap authority is not signer"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidAuthorityPda",
+      "msg": "Invalid authority pda"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidProgramId",
+      "msg": "Invalid program id"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidPool",
+      "msg": "Invalid pool"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidTokenMint",
+      "msg": "Invalid token mint"
+    },
+    {
+      "code": 6021,
+      "name": "CalculationError",
+      "msg": "Calculation error"
+    },
+    {
+      "code": 6022,
+      "name": "AuthorityPDACreationFailed",
+      "msg": "Authority pda creation failed"
+    },
+    {
+      "code": 6023,
+      "name": "TransferSolFailed",
+      "msg": "Transfer sol failed"
+    },
+    {
+      "code": 6024,
+      "name": "TransferTokenFailed",
+      "msg": "Transfer token failed"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidSanctumLstStateListData",
+      "msg": "Invalid sanctum lst state list data"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidSanctumLstStateListIndex",
+      "msg": "Invalid sanctum lst state list index"
+    },
+    {
+      "code": 6027,
+      "name": "InvalidSanctumSwapAccounts",
+      "msg": "Invalid sanctum swap accounts"
+    }
+  ]
+}

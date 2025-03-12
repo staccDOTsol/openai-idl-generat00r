@@ -1,0 +1,595 @@
+{
+  "version": "0.1.0",
+  "name": "launchpad_factory",
+  "constants": [
+    {
+      "name": "FACTORY_CONFIG",
+      "type": "bytes",
+      "value": "[102, 97, 99, 116, 111, 114, 121, 95, 99, 111, 110, 102, 105, 103]"
+    },
+    {
+      "name": "MAX_CREATOR_FEE",
+      "type": "u64",
+      "value": "10_000_000_000"
+    },
+    {
+      "name": "MAX_SERVICE_FEE",
+      "type": "u16",
+      "value": "2500"
+    },
+    {
+      "name": "ADMIN",
+      "type": "publicKey",
+      "value": "pubkey ! (\"6RWDd4wLwyfWfLppEkTLZouz1rdamrw4yp4kWpLQaHep\")"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeCollectorInfo",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "creatorFee",
+          "type": "u64"
+        },
+        {
+          "name": "serviceFee",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "setFactoryConfig",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeCollectorInfo",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "creatorFee",
+          "type": "u64"
+        },
+        {
+          "name": "serviceFee",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "setCreatorFee",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "creatorFee",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "setServiceFee",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "serviceFee",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "setFeeCollector",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "factoryConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeCollectorInfo",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "createPresale",
+      "accounts": [
+        {
+          "name": "presale",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "tokenVaultAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "factoryConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeCollector",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "CHECK"
+          ]
+        },
+        {
+          "name": "ownerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "presaleProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenPrice",
+          "type": "u64"
+        },
+        {
+          "name": "hardCap",
+          "type": "u64"
+        },
+        {
+          "name": "softCap",
+          "type": "u64"
+        },
+        {
+          "name": "minContribution",
+          "type": "u64"
+        },
+        {
+          "name": "maxContribution",
+          "type": "u64"
+        },
+        {
+          "name": "startTime",
+          "type": "i64"
+        },
+        {
+          "name": "endTime",
+          "type": "i64"
+        },
+        {
+          "name": "listingRate",
+          "type": "u64"
+        },
+        {
+          "name": "liquidityLockTime",
+          "type": "i64"
+        },
+        {
+          "name": "liquidityBp",
+          "type": "u16"
+        },
+        {
+          "name": "refundType",
+          "type": {
+            "defined": "RefundType"
+          }
+        },
+        {
+          "name": "listingOpt",
+          "type": {
+            "defined": "ListingOpt"
+          }
+        },
+        {
+          "name": "liquidityType",
+          "type": {
+            "defined": "LiquidityType"
+          }
+        },
+        {
+          "name": "identifier",
+          "type": "string"
+        },
+        {
+          "name": "affiliateEnabled",
+          "type": "bool"
+        },
+        {
+          "name": "commRate",
+          "type": "u16"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Factory",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "publicKey"
+          },
+          {
+            "name": "creatorFee",
+            "type": "u64"
+          },
+          {
+            "name": "serviceFee",
+            "type": "u16"
+          },
+          {
+            "name": "feeCollector",
+            "type": "publicKey"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "PresaleParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tokenPrice",
+            "type": "u64"
+          },
+          {
+            "name": "hardCap",
+            "type": "u64"
+          },
+          {
+            "name": "softCap",
+            "type": "u64"
+          },
+          {
+            "name": "minContribution",
+            "type": "u64"
+          },
+          {
+            "name": "maxContribution",
+            "type": "u64"
+          },
+          {
+            "name": "startTime",
+            "type": "i64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "listingRate",
+            "type": "u64"
+          },
+          {
+            "name": "liquidityLockTime",
+            "type": "i64"
+          },
+          {
+            "name": "liquidityBp",
+            "type": "u16"
+          },
+          {
+            "name": "serviceFee",
+            "type": "u16"
+          },
+          {
+            "name": "refundType",
+            "type": {
+              "defined": "RefundType"
+            }
+          },
+          {
+            "name": "listingOpt",
+            "type": {
+              "defined": "ListingOpt"
+            }
+          },
+          {
+            "name": "liquidityType",
+            "type": {
+              "defined": "LiquidityType"
+            }
+          },
+          {
+            "name": "identifier",
+            "type": "string"
+          },
+          {
+            "name": "affiliateEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "commissionRate",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RefundType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Refund"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListingOpt",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Auto"
+          },
+          {
+            "name": "Manual"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Burn"
+          },
+          {
+            "name": "Lock"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "LaunchpadCreated",
+      "fields": [
+        {
+          "name": "launchpad",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "owner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "FactoryInit",
+      "fields": [
+        {
+          "name": "init",
+          "type": "bool",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "FactoryConfigUpdated",
+      "fields": [
+        {
+          "name": "creatorFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "serviceFee",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "feeCollector",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "CreatorFeeUpdated",
+      "fields": [
+        {
+          "name": "creatorFee",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ServiceFeeUpdated",
+      "fields": [
+        {
+          "name": "serviceFee",
+          "type": "u16",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "FeeCollectorUpdated",
+      "fields": [
+        {
+          "name": "feeCollector",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Caller must be admin"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidFeeAccount",
+      "msg": "Invalid fee account"
+    },
+    {
+      "code": 6002,
+      "name": "Invalid",
+      "msg": "Invalid"
+    },
+    {
+      "code": 6003,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic Overflow"
+    },
+    {
+      "code": 6004,
+      "name": "NoFeeWallet",
+      "msg": "Fee wallet not available"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pubkey": "NovaL8ZgV56iFZ7DCEeGf2zbwGBishpBcaW1NfTm5tK",
+  "account": {
+    "lamports": 1141440,
+    "data": [
+      "AgAAAP7MPEGMFhzqn6klGCcxJ0CeLShYJhrx2oPS3zeWukrx",
+      "base64"
+    ],
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "executable": true,
+    "rentEpoch": 18446744073709551615,
+    "space": 36
+  }
+}

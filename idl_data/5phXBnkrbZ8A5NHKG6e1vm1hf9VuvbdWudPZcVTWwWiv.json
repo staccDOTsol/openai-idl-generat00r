@@ -1,0 +1,502 @@
+{
+  "version": "0.1.0",
+  "name": "solana_coin_flip",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "state",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "managementWallet",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "marketingWallet",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "minBet",
+          "type": "u64"
+        },
+        {
+          "name": "maxBet",
+          "type": "u64"
+        },
+        {
+          "name": "managementFeePercentage",
+          "type": "u16"
+        },
+        {
+          "name": "marketingFeePercentage",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "placeBet",
+      "accounts": [
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "state",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "managementWallet",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "marketingWallet",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "betAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amountPerFlip",
+          "type": "u64"
+        },
+        {
+          "name": "choice",
+          "type": "bool"
+        },
+        {
+          "name": "numberOfFlips",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "emergencyWithdraw",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "state",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "ownerTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "resolveBet",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "state",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "betAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "betId",
+          "type": "u64"
+        },
+        {
+          "name": "wins",
+          "type": "u8"
+        },
+        {
+          "name": "losses",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "closeBet",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "betAccount",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GameState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "minBet",
+            "type": "u64"
+          },
+          {
+            "name": "maxBet",
+            "type": "u64"
+          },
+          {
+            "name": "managementFeePercentage",
+            "type": "u16"
+          },
+          {
+            "name": "marketingFeePercentage",
+            "type": "u16"
+          },
+          {
+            "name": "betCount",
+            "type": "u64"
+          },
+          {
+            "name": "tokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "managementWallet",
+            "type": "publicKey"
+          },
+          {
+            "name": "marketingWallet",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BetAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "user",
+            "type": "publicKey"
+          },
+          {
+            "name": "amountPerFlip",
+            "type": "u64"
+          },
+          {
+            "name": "totalAmount",
+            "type": "u64"
+          },
+          {
+            "name": "choice",
+            "type": "bool"
+          },
+          {
+            "name": "numberOfFlips",
+            "type": "u8"
+          },
+          {
+            "name": "resolved",
+            "type": "bool"
+          },
+          {
+            "name": "wins",
+            "type": "u8"
+          },
+          {
+            "name": "losses",
+            "type": "u8"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "BetPlaced",
+      "fields": [
+        {
+          "name": "betId",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amountPerFlip",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "totalAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "choice",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "numberOfFlips",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "solFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "managementFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "marketingFee",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EmergencyWithdrawEvent",
+      "fields": [
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "BetResolved",
+      "fields": [
+        {
+          "name": "betId",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "wins",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "losses",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "totalWonAmount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidBetAmount",
+      "msg": "Invalid bet amount"
+    },
+    {
+      "code": 6001,
+      "name": "BetAlreadyResolved",
+      "msg": "Bet already resolved"
+    },
+    {
+      "code": 6002,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidManagementWallet",
+      "msg": "Invalid management wallet"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidMarketingWallet",
+      "msg": "Invalid marketing wallet"
+    },
+    {
+      "code": 6005,
+      "name": "FeeTooHigh",
+      "msg": "Fee percentage too high"
+    },
+    {
+      "code": 6006,
+      "name": "InsufficientSolBalance",
+      "msg": "Insufficient SOL balance"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidFlipCount",
+      "msg": "Invalid number of flips"
+    },
+    {
+      "code": 6008,
+      "name": "TooManyFlips",
+      "msg": "Too many flips requested"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidFlipResults",
+      "msg": "Invalid flip results"
+    },
+    {
+      "code": 6010,
+      "name": "ArithmeticError",
+      "msg": "Arithmetic error"
+    },
+    {
+      "code": 6011,
+      "name": "BetNotFound",
+      "msg": "Bet not found"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidBetId",
+      "msg": "Invalid bet ID"
+    },
+    {
+      "code": 6013,
+      "name": "BetNotResolved",
+      "msg": "Bet not resolved"
+    }
+  ]
+}

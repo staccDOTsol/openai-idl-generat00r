@@ -1,0 +1,901 @@
+{
+  "version": "0.1.0",
+  "name": "glow_lrt",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "inputSsolMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "outputGsolMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "stakePool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "withdrawWaitingPeriod",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "ssolAccounts",
+          "accounts": [
+            {
+              "name": "signer",
+              "isMut": true,
+              "isSigner": true
+            },
+            {
+              "name": "pool",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "inputSsolMint",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "signerInputSsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "poolInputSsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "multiSignInputSsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "tokenProgram",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "systemProgram",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "associatedTokenProgram",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "stakePoolAccounts",
+          "accounts": [
+            {
+              "name": "pool",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "stakePool",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "reserveStake",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "validatorList",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "multiSignWallet",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "outputGsolMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "signerOutputGsolVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenType",
+          "type": {
+            "defined": "TokenType"
+          }
+        },
+        {
+          "name": "assets",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initiateWithdraw",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "ssolAccounts",
+          "accounts": [
+            {
+              "name": "signer",
+              "isMut": true,
+              "isSigner": true
+            },
+            {
+              "name": "pool",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "inputSsolMint",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "signerInputSsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "poolInputSsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "multiSignInputSsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "tokenProgram",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "systemProgram",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "associatedTokenProgram",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "stakePoolAccounts",
+          "accounts": [
+            {
+              "name": "pool",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "stakePool",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "reserveStake",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "validatorList",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "outputGsolAccounts",
+          "accounts": [
+            {
+              "name": "signer",
+              "isMut": true,
+              "isSigner": true
+            },
+            {
+              "name": "pool",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "outputGsolMint",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "signerOutputTokenVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "poolOutputGsolVault",
+              "isMut": true,
+              "isSigner": false
+            },
+            {
+              "name": "tokenProgram",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "systemProgram",
+              "isMut": false,
+              "isSigner": false
+            },
+            {
+              "name": "associatedTokenProgram",
+              "isMut": false,
+              "isSigner": false
+            }
+          ]
+        },
+        {
+          "name": "multiSignWallet",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "withdrawRequest",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "withdraw",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "withdrawRequest",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "inputTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolInputTokenVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "signerInputTokenVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "outputGsolMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolOutputTokenVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "withdrawIndex",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "transferAdmin",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "newAdmin",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "setDepositStatus",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "setWithdrawStatus",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "setMultiSignWallet",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "multiSignWallet",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "multiSignTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "inputTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "outputTokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "updateCap",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "pool",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "cap",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LRTPool",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "cap",
+            "type": "u64"
+          },
+          {
+            "name": "inputSsolMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "outputGsolMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "multiSignWallet",
+            "type": "publicKey"
+          },
+          {
+            "name": "admin",
+            "type": "publicKey"
+          },
+          {
+            "name": "depositEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "withdrawEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "withdrawIndex",
+            "type": "u64"
+          },
+          {
+            "name": "withdrawWaitingPeriod",
+            "type": "i64"
+          },
+          {
+            "name": "stakePool",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawRequest",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "inputTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "assets",
+            "type": "u64"
+          },
+          {
+            "name": "shares",
+            "type": "u64"
+          },
+          {
+            "name": "requestTimestamp",
+            "type": "i64"
+          },
+          {
+            "name": "pool",
+            "type": "publicKey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "TokenType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "SSOL"
+          },
+          {
+            "name": "SOL"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminTransferred",
+      "fields": [
+        {
+          "name": "oldAdmin",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "newAdmin",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "DepositStatusUpdated",
+      "fields": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "Deposited",
+      "fields": [
+        {
+          "name": "owner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "inputTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "assets",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "shares",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WithdrawExecuted",
+      "fields": [
+        {
+          "name": "owner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WithdrawInitiated",
+      "fields": [
+        {
+          "name": "owner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "assets",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "shares",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "inputTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "period",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WithdrawStatusUpdated",
+      "fields": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NonZeroRstMintSupply",
+      "msg": "The RST mint supply must be zero during initialization"
+    },
+    {
+      "code": 6001,
+      "name": "InsufficientSSOLFundsForWithdraw",
+      "msg": "Insufficient sSOL funds for withdraw"
+    },
+    {
+      "code": 6002,
+      "name": "InsufficientStakedSOLFundsForWithdraw",
+      "msg": "Insufficient Staked SOL funds for withdraw"
+    },
+    {
+      "code": 6003,
+      "name": "InsufficientSSOLFundsForDelegate",
+      "msg": "Insufficient sSOL funds for delegate"
+    },
+    {
+      "code": 6004,
+      "name": "InsufficientAvsTokenForUndelegate",
+      "msg": "Insufficient Staked SOL funds for delegate"
+    },
+    {
+      "code": 6005,
+      "name": "MissingAccounts",
+      "msg": "Missing necessary accounts"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidStatus",
+      "msg": "status is not changed"
+    },
+    {
+      "code": 6007,
+      "name": "DepositDisabled",
+      "msg": "Deposit is disabled"
+    },
+    {
+      "code": 6008,
+      "name": "WithdrawDisabled",
+      "msg": "Withdraw is disabled"
+    },
+    {
+      "code": 6009,
+      "name": "NumericOverflow",
+      "msg": "Numeric overflow"
+    },
+    {
+      "code": 6010,
+      "name": "WithdrawWaitingPeriodNotPassed",
+      "msg": "Withdraw waiting period not passed"
+    },
+    {
+      "code": 6011,
+      "name": "InsufficientBalance",
+      "msg": "Insufficient balance"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidAdmin",
+      "msg": "Invalid admin"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidMint",
+      "msg": "Invalid mint"
+    },
+    {
+      "code": 6014,
+      "name": "Overflow",
+      "msg": "Overflow"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidCalculation",
+      "msg": "Invalid calculation"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidStakePool",
+      "msg": "Invalid stake pool"
+    },
+    {
+      "code": 6017,
+      "name": "CapReached",
+      "msg": "Cap reached"
+    },
+    {
+      "code": 6018,
+      "name": "FirstDepositMustBeFromAdmin",
+      "msg": "First deposit must be from admin"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidAmount",
+      "msg": "Invalid amount"
+    }
+  ]
+}

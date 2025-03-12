@@ -7,7 +7,7 @@ This guide explains how to use the `test_model_on_magnet_results.py` script to t
 The model is fine-tuned with the following hyperparameters:
 - **Method**: Supervised fine-tuning
 - **Batch size**: 32 (controls how many examples are processed at once)
-- **Model**: By default `gpt-3.5-turbo`, but customizable via `--model` parameter
+- **Model**: By default `4o-mini-2024-07-18`, but customizable via `--model` parameter
 
 ## Prerequisites
 

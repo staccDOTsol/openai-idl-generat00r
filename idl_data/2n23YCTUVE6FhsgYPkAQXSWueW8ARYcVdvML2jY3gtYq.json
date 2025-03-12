@@ -1,0 +1,104 @@
+{
+  "version": "0.1.0",
+  "name": "raydium_cpi_sell",
+  "instructions": [
+    {
+      "name": "sellTokens",
+      "accounts": [
+        {
+          "name": "tokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userWallet",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "raydiumProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolId",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "ammAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "openOrders",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "targetOrders",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "baseVault",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "quoteVault",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "market",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "marketBids",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "marketAsks",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "marketEventQueue",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "marketBaseVault",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "marketQuoteVault",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "walletSolAta",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InsufficientBalance",
+      "msg": "Insufficient balance in token account."
+    }
+  ]
+}

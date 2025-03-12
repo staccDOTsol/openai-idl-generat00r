@@ -1,0 +1,14 @@
+{
+  "pubkey": "9ihVFZ6JXDy879EUgcuS9vuw5chgE5Aw2TE1bWdCuuyb",
+  "account": {
+    "lamports": 1141440,
+    "data": [
+      "AgAAAGtndmUkMPBEm1pRsRju4RYk/Uy2zgSFUbqa5gISVwUC",
+      "base64"
+    ],
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "executable": true,
+    "rentEpoch": 18446744073709551615,
+    "space": 36
+  }
+}

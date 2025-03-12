@@ -1,0 +1,14 @@
+{
+  "pubkey": "monacoUXKtUi6vKsQwaLyxmXKSievfNWEcYXTgkbCih",
+  "account": {
+    "lamports": 1141440,
+    "data": [
+      "AgAAAFYyKMIIuSZYjz5ji2QH2incVJfHuI8EyuHjosZHL2FC",
+      "base64"
+    ],
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "executable": true,
+    "rentEpoch": 18446744073709551615,
+    "space": 36
+  }
+}

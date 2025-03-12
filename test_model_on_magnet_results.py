@@ -117,7 +117,7 @@ def test_model_on_programs(program_ids, model_id, output_dir="idl_output", sampl
 
 def main():
     parser = argparse.ArgumentParser(description='Test fine-tuned model on programs from magnet-cli output')
-    parser.add_argument('model_id', type=str, help='Fine-tuned model ID (e.g., ft:gpt-3.5-turbo:my-org:custom-model-name:id)')
+    parser.add_argument('model_id', type=str, help='Fine-tuned model ID (e.g., ft:4o-mini-2024-07-18:my-org:custom-model-name:id)')
     parser.add_argument('--magnet-dir', type=str, default='magnet-cli/output', help='Directory containing magnet-cli output')
     parser.add_argument('--output-dir', type=str, default='idl_output', help='Directory to save generated IDLs')
     parser.add_argument('--sample', type=int, help='Number of programs to sample for testing (default: all)')

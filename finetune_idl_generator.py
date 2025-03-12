@@ -196,7 +196,7 @@ def validate_training_file(file_path):
         print(f"Error validating training file: {str(e)}")
         return False
 
-def finetune_model(training_file, model="gpt-3.5-turbo"):
+def finetune_model(training_file, model="4o-mini-2024-07-18"):
     """Fine-tune an OpenAI model"""
     print(f"Fine-tuning {model} with {training_file}")
     
@@ -367,7 +367,7 @@ fetchIdl(programId)
 def main():
     parser = argparse.ArgumentParser(description='Fine-tune OpenAI model for IDL generation')
     parser.add_argument('--collect-only', action='store_true', help='Only collect IDLs without fine-tuning')
-    parser.add_argument('--model', type=str, default='gpt-3.5-turbo', help='OpenAI model to fine-tune')
+    parser.add_argument('--model', type=str, default='4o-mini-2024-07-18', help='OpenAI model to fine-tune')
     parser.add_argument('--idl-dir', type=str, default='idl_data', help='Directory containing IDL files')
     args = parser.parse_args()
     
@@ -450,7 +450,16 @@ def main():
         return
     
     # Step 7: Create training data
-    print("IDL Generation model fine-tuning process completed")
+    training_file = create_training_data(idls)
+    
+    # Step 8: Fine-tune the model
+    if len(idls) >= 10:  # Need at least 10 examples for fine-tuning
+        job_id = finetune_model(training_file, args.model)
+        if job_id:
+            print(f"Fine-tuning job started with ID: {job_id}")
+            print(f"IDL Generation model fine-tuning process completed successfully")
+    else:
+        print(f"Not enough IDL examples for fine-tuning. Found {len(idls)}, need at least 10.")
 
 if __name__ == "__main__":
     main()

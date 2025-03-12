@@ -1,0 +1,187 @@
+{
+  "version": "0.1.0",
+  "name": "strawsoll",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "poll",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "tokenAddress",
+          "type": "publicKey"
+        },
+        {
+          "name": "tokenName",
+          "type": "string"
+        },
+        {
+          "name": "tokenSymbol",
+          "type": "string"
+        },
+        {
+          "name": "imageUrl",
+          "type": "string"
+        },
+        {
+          "name": "dexUrl",
+          "type": "string"
+        },
+        {
+          "name": "createdTime",
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "type": {
+            "vec": "string"
+          }
+        },
+        {
+          "name": "voteId",
+          "type": "u8"
+        },
+        {
+          "name": "voterKey",
+          "type": "publicKey"
+        },
+        {
+          "name": "votePower",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "vote",
+      "accounts": [
+        {
+          "name": "poll",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "voter",
+          "isMut": true,
+          "isSigner": true
+        }
+      ],
+      "args": [
+        {
+          "name": "voteId",
+          "type": "u8"
+        },
+        {
+          "name": "votePower",
+          "type": "u32"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Poll",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "options",
+            "type": {
+              "vec": {
+                "defined": "PollOption"
+              }
+            }
+          },
+          {
+            "name": "voters",
+            "type": {
+              "vec": "publicKey"
+            }
+          },
+          {
+            "name": "finished",
+            "type": "bool"
+          },
+          {
+            "name": "tokenName",
+            "type": "string"
+          },
+          {
+            "name": "tokenSymbol",
+            "type": "string"
+          },
+          {
+            "name": "imageUrl",
+            "type": "string"
+          },
+          {
+            "name": "dexUrl",
+            "type": "string"
+          },
+          {
+            "name": "tokenAddress",
+            "type": "publicKey"
+          },
+          {
+            "name": "createdTime",
+            "type": "string"
+          },
+          {
+            "name": "totalVotingPower",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "PollOption",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "u8"
+          },
+          {
+            "name": "votePower",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "PollAlreadyFinished"
+    },
+    {
+      "code": 6001,
+      "name": "PollOptionNotFound"
+    },
+    {
+      "code": 6002,
+      "name": "UserAlreadyVoted"
+    }
+  ]
+}

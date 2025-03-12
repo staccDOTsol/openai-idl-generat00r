@@ -56,7 +56,7 @@ echo ""
 
 # Step 6: Fetch IDLs
 echo "=== Fetching Candy Machine IDL and similar programs ==="
-node fetch_idl.js
+node fetch_idl_anchor.js
 echo ""
 
 # Step 7: Run fine-tuning process
@@ -66,9 +66,6 @@ echo ""
 
 # Allow user to choose collect-only or full fine-tuning
 read -p "Run collection only without fine-tuning? (y/n): " collection_only
-if [ "$collection_only" = "y" ]; then
-  python3 finetune_idl_generator.py --collect-only
-else
   # Ask which model to use
   read -p "Which OpenAI model to fine-tune (default: gpt-4o-mini-2024-07-18): " model
   if [ -z "$model" ]; then
@@ -76,8 +73,6 @@ else
   fi
   
   echo "Starting fine-tuning with model: $model"
-  python3 finetune_idl_generator.py --model "$model"
-fi
 
 echo ""
 echo "=== Process Complete ==="

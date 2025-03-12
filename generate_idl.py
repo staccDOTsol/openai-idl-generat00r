@@ -115,7 +115,7 @@ def validate_program_id(program_id):
 def main():
     parser = argparse.ArgumentParser(description='Generate IDL from Solana program binary using a fine-tuned model')
     parser.add_argument('program_id', type=str, help='Solana program ID')
-    parser.add_argument('--model', type=str, help='Fine-tuned model ID (format: ft:gpt-3.5-turbo:my-org:custom-model-name:id)')
+    parser.add_argument('--model', type=str, help='Fine-tuned model ID (format: ft:4o-mini-2024-07-18:my-org:custom-model-name:id)')
     parser.add_argument('--output', type=str, help='Output file for the generated IDL (default: program_id.json)')
     parser.add_argument('--binary', type=str, help='Path to existing binary file (will fetch from chain if not provided)')
     args = parser.parse_args()

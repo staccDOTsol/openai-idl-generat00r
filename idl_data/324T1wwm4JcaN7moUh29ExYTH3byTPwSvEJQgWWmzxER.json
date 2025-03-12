@@ -1,0 +1,349 @@
+{
+  "version": "0.1.0",
+  "name": "fee_calculator",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "instance",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "InitializeParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "getPrice",
+      "accounts": [
+        {
+          "name": "instance",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "priceFeed",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "aggregatorProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [],
+      "returns": "u64"
+    },
+    {
+      "name": "calculateFee",
+      "accounts": [
+        {
+          "name": "instance",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "priceFeed",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "aggregatorProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "CalculateFeeParams"
+          }
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "convertNativeToUsd",
+      "accounts": [
+        {
+          "name": "instance",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "priceFeed",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "aggregatorProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "ConvertToUSDParams"
+          }
+        }
+      ],
+      "returns": "u64"
+    },
+    {
+      "name": "updateSwapFeePercent",
+      "accounts": [
+        {
+          "name": "instance",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateSwapFeePercentParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "transferOwnership",
+      "accounts": [
+        {
+          "name": "instance",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "TransferOwnershipParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "acceptOwnership",
+      "accounts": [
+        {
+          "name": "instance",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "futureOwner",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "AcceptOwnershipParams"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "FeeCalculatorInstanceStorage",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "futureOwner",
+            "type": "publicKey"
+          },
+          {
+            "name": "priceFeed",
+            "type": "publicKey"
+          },
+          {
+            "name": "aggregatorProgram",
+            "type": "publicKey"
+          },
+          {
+            "name": "feePercent",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "AcceptOwnershipParams",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    },
+    {
+      "name": "CalculateFeeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "swapAmount",
+            "type": "u64"
+          },
+          {
+            "name": "nativeFee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConvertToUSDParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "nativeAmount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "priceFeed",
+            "type": "publicKey"
+          },
+          {
+            "name": "aggregatorProgram",
+            "type": "publicKey"
+          },
+          {
+            "name": "feePercent",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TransferOwnershipParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "futureOwner",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateSwapFeePercentParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "newFeePercent",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidInternalState",
+      "msg": "Invalid internal state"
+    },
+    {
+      "code": 6001,
+      "name": "ZeroKeyNotAllowed",
+      "msg": "Zero key not allowed"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidAuthority"
+    },
+    {
+      "code": 6003,
+      "name": "MathOverflow"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidSwapFeePercent",
+      "msg": "Fee percent should be less or equal 1%"
+    }
+  ]
+}

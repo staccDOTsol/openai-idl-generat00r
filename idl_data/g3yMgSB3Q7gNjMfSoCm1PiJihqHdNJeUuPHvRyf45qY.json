@@ -1,0 +1,2423 @@
+{
+  "version": "0.1.4",
+  "name": "sonic_staking",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mainSigningAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sonicStaking",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "InitializeInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initializeStakingPool",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mainSigningAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sonicStaking",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "InitializeStakingPoolInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateKey",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mainSigningAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "sonicStaking",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateKeyInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateStakingPool",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateStakingPoolInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "addPoolSupply",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "supplyProvider",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "supplyProviderTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "AddPoolSupplyInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdrawPoolSupply",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "withdrawalAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "receiver",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "receiverTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "WithdrawPoolSupplyInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "airdropStaking",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "AirdropStakingInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "airdropStakingWithdraw",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeReceiver",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "AirdropStakingWithdrawInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "walletStaking",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "WalletStakingInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "walletStakingWithdraw",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "WalletStakingWithdrawInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateUser",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateUserInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateUserAirdropStaking",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateUserAirdropStakingInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateUserWalletStaking",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateUserWalletStakingInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initializePublicStakeConfig",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "publicStakeConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "InitializePublicStakeConfigInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "publicStaking",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "userStakeProvider",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "publicStakeConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeProviderTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "PublicStakingInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "publicStakingWithdraw",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "stakingPool",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "publicStakeConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPoolTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "PublicStakingWithdrawInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updatePublicUser",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdatePublicUserInputParams"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateUserPublicStaking",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "stakingPool",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStake",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userStakeIndex",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateUserPublicStakingInputParams"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PublicStakeConfigAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "signerPubkey",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "signatureTimeBuffer",
+            "type": "i64"
+          },
+          {
+            "name": "enableStaking",
+            "type": "bool"
+          },
+          {
+            "name": "enableStakingWithdraw",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SonicStakingAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "mainSigningAuthority",
+            "docs": [
+              "program main signing authority"
+            ],
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakingPoolAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "signingAuthority",
+            "docs": [
+              "signing authority"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "backAuthority",
+            "docs": [
+              "back authority"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "withdrawalAuthority",
+            "docs": [
+              "withdrawal authority"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "mint"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "totalWalletStakedCount",
+            "type": "u32"
+          },
+          {
+            "name": "totalAirdropStakedCount",
+            "type": "u32"
+          },
+          {
+            "name": "totalWalletStakedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalAirdropStakedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWalletStakedRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalAirdropStakedRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWalletStakedWithdrawCount",
+            "type": "u32"
+          },
+          {
+            "name": "totalAirdropStakedWithdrawCount",
+            "type": "u32"
+          },
+          {
+            "name": "totalWalletStakedWithdrawAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalAirdropStakedWithdrawAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWalletStakedRewardWithdrawAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalAirdropStakedRewardWithdrawAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalAllocatedRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "enableAirdropStaking",
+            "type": "bool"
+          },
+          {
+            "name": "enableWalletStaking",
+            "type": "bool"
+          },
+          {
+            "name": "enableAirdropStakingWithdrawal",
+            "type": "bool"
+          },
+          {
+            "name": "enableWalletStakingWithdrawal",
+            "type": "bool"
+          },
+          {
+            "name": "minimumAirdropStakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "minimumWalletStakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalAddedPoolSupply",
+            "type": "u64"
+          },
+          {
+            "name": "totalWithdrawPoolSupply",
+            "type": "u64"
+          },
+          {
+            "name": "baseFee",
+            "type": "u64"
+          },
+          {
+            "name": "feeReceiver",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserStakeAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "user",
+            "type": "publicKey"
+          },
+          {
+            "name": "totalWalletStakedCount",
+            "type": "u32"
+          },
+          {
+            "name": "totalWalletStakedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWalletStakedRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWalletStakedWithdrawCount",
+            "type": "u32"
+          },
+          {
+            "name": "totalWalletStakedWithdrawAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWalletStakedRewardWithdrawAmount",
+            "type": "u64"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserStakeIndexAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "startAt",
+            "type": "i64"
+          },
+          {
+            "name": "endAt",
+            "type": "i64"
+          },
+          {
+            "name": "withdrawAt",
+            "type": "i64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "reward",
+            "type": "u64"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "isWithdraw",
+            "type": "bool"
+          },
+          {
+            "name": "rate",
+            "type": "u16"
+          },
+          {
+            "name": "stakeType",
+            "type": {
+              "defined": "StakeTypeEnum"
+            }
+          },
+          {
+            "name": "user",
+            "type": "publicKey"
+          },
+          {
+            "name": "index",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "AddPoolSupplyInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AirdropStakingWithdrawInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeIndexBump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AirdropStakingInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "stakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "stakingRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "stakingPeriod",
+            "type": "i64"
+          },
+          {
+            "name": "stakingRate",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializePublicStakeConfigInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "signerPubkey",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "signatureTimeBuffer",
+            "type": "i64"
+          },
+          {
+            "name": "enableStaking",
+            "type": "bool"
+          },
+          {
+            "name": "enableStakingWithdraw",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeStakingPoolInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sonicStakingBump",
+            "type": "u8"
+          },
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "minimumAirdropStakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "minimumWalletStakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "baseFee",
+            "type": "u64"
+          },
+          {
+            "name": "totalAllocatedRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "feeReceiver",
+            "type": "publicKey"
+          },
+          {
+            "name": "signingAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "backAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "withdrawalAuthority",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    },
+    {
+      "name": "PublicStakingWithdrawInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "publicStakeConfigBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeIndexBump",
+            "type": "u8"
+          },
+          {
+            "name": "index",
+            "type": "string"
+          },
+          {
+            "name": "signatureCreatedAt",
+            "type": "i64"
+          },
+          {
+            "name": "signature",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "signatureRecoveryId",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PublicStakingInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "publicStakeConfigBump",
+            "type": "u8"
+          },
+          {
+            "name": "stakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "stakingRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "stakingPeriod",
+            "type": "i64"
+          },
+          {
+            "name": "stakingRate",
+            "type": "u16"
+          },
+          {
+            "name": "index",
+            "type": "string"
+          },
+          {
+            "name": "signatureCreatedAt",
+            "type": "i64"
+          },
+          {
+            "name": "signature",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "signatureRecoveryId",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateKeyInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sonicStakingBump",
+            "type": "u8"
+          },
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "signingAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "backAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "withdrawalAuthority",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdatePublicUserInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeBump",
+            "type": "u8"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateStakingPoolInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "totalAllocatedRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "enableAirdropStaking",
+            "type": "bool"
+          },
+          {
+            "name": "enableWalletStaking",
+            "type": "bool"
+          },
+          {
+            "name": "enableAirdropStakingWithdrawal",
+            "type": "bool"
+          },
+          {
+            "name": "enableWalletStakingWithdrawal",
+            "type": "bool"
+          },
+          {
+            "name": "minimumAirdropStakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "minimumWalletStakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "baseFee",
+            "type": "u64"
+          },
+          {
+            "name": "feeReceiver",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateUserAirdropStakingInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeIndexBump",
+            "type": "u8"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateUserPublicStakingInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeIndexBump",
+            "type": "u8"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "index",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateUserWalletStakingInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeIndexBump",
+            "type": "u8"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "index",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateUserInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeBump",
+            "type": "u8"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WalletStakingWithdrawInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeBump",
+            "type": "u8"
+          },
+          {
+            "name": "userStakeIndexBump",
+            "type": "u8"
+          },
+          {
+            "name": "index",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WalletStakingInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "stakingAmount",
+            "type": "u64"
+          },
+          {
+            "name": "stakingRewardAmount",
+            "type": "u64"
+          },
+          {
+            "name": "stakingPeriod",
+            "type": "i64"
+          },
+          {
+            "name": "stakingRate",
+            "type": "u16"
+          },
+          {
+            "name": "index",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawPoolSupplyInputParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "poolName",
+            "type": "string"
+          },
+          {
+            "name": "stakingPoolBump",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakeTypeEnum",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Airdrop"
+          },
+          {
+            "name": "Wallet"
+          },
+          {
+            "name": "Public"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "AddPoolSupplyEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "supplyProvider",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "AirdropStakingEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "startAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "endAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reward",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "rate",
+          "type": "u16",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "AirdropStakingWithdrawEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "feeReceiver",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reward",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "fee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "period",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "PublicStakingEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "userStakeProvider",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "startAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "endAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reward",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "rate",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u32",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "PublicStakingWithdrawEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reward",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u32",
+          "index": false
+        },
+        {
+          "name": "period",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WalletStakingEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "startAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "endAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reward",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "rate",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u32",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WalletStakingWithdrawEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reward",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u32",
+          "index": false
+        },
+        {
+          "name": "period",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WithdrawPoolSupplyEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "poolName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "receiver",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidMainSigningAuthority",
+      "msg": "Invalid main signing authority"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidSigningAuthority",
+      "msg": "Invalid signing authority"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidBackAuthority",
+      "msg": "Invalid back authority"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidWithdrawalAuthority",
+      "msg": "Invalid withdrawal authority"
+    },
+    {
+      "code": 6004,
+      "name": "ValueIsZero",
+      "msg": "Value is zero"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidRewardAmount",
+      "msg": "Invalid reward amount"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidAirdropStakingAmount",
+      "msg": "Invalid airdrop staking amount"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidWalletStakingAmount",
+      "msg": "Invalid wallet staking amount"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidPercentage",
+      "msg": "Invalid percentage"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidPoolSupply",
+      "msg": "Invalid pool supply"
+    },
+    {
+      "code": 6010,
+      "name": "StakingPoolDisable",
+      "msg": "Staking pool disable"
+    },
+    {
+      "code": 6011,
+      "name": "AirdropStakingDisable",
+      "msg": "Airdrop staking disable"
+    },
+    {
+      "code": 6012,
+      "name": "WalletStakingDisable",
+      "msg": "Wallet staking disable"
+    },
+    {
+      "code": 6013,
+      "name": "AirdropStakingWithdrawDisable",
+      "msg": "Airdrop staking withdraw disable"
+    },
+    {
+      "code": 6014,
+      "name": "WalletStakingWithdrawDisable",
+      "msg": "Wallet staking withdraw disable"
+    },
+    {
+      "code": 6015,
+      "name": "UserStakeAccountDisable",
+      "msg": "User stake account disable"
+    },
+    {
+      "code": 6016,
+      "name": "UserStakeIndexAccountDisable",
+      "msg": "User stake index account disable"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidUserIndex",
+      "msg": "Invalid user index"
+    },
+    {
+      "code": 6018,
+      "name": "CannotWithdrawStake",
+      "msg": "Cannot Withdraw stake"
+    },
+    {
+      "code": 6019,
+      "name": "AlreadyStakeWithdraw",
+      "msg": "Already stake withdraw"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidAllocatedRewardSupply",
+      "msg": "Invalid allocated reward supply"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidFeeReceiver",
+      "msg": "Invalid fee receiver"
+    },
+    {
+      "code": 6022,
+      "name": "InvalidStakeType",
+      "msg": "Invalid stake type"
+    },
+    {
+      "code": 6023,
+      "name": "InvalidSigner",
+      "msg": "Invalid signer"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidSignatureData",
+      "msg": "Invalid signature data"
+    },
+    {
+      "code": 6025,
+      "name": "SignatureExpired",
+      "msg": "Signature expired"
+    },
+    {
+      "code": 6026,
+      "name": "PublicStakingDisable",
+      "msg": "Public staking disable"
+    },
+    {
+      "code": 6027,
+      "name": "PublicStakingWithdrawDisable",
+      "msg": "Public staking withdraw disable"
+    }
+  ]
+}

@@ -1,0 +1,1634 @@
+{
+  "version": "2.0.6",
+  "name": "rve_sonic",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mainSigningAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "config",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initializeRveTokenConfig",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mainSigningAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "config",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfigTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "configBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "len",
+          "type": "u8"
+        },
+        {
+          "name": "claimDurations",
+          "type": {
+            "vec": "i64"
+          }
+        },
+        {
+          "name": "claimPortionPercentages",
+          "type": {
+            "vec": "u16"
+          }
+        },
+        {
+          "name": "minimumConvertAmount",
+          "type": "u64"
+        },
+        {
+          "name": "minimumGenerateAmount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "updateRveTokenConfig",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "claimDurations",
+          "type": {
+            "vec": "i64"
+          }
+        },
+        {
+          "name": "claimPortionPercentages",
+          "type": {
+            "vec": "u16"
+          }
+        },
+        {
+          "name": "minimumConvertAmount",
+          "type": "u64"
+        },
+        {
+          "name": "minimumGenerateAmount",
+          "type": "u64"
+        },
+        {
+          "name": "enable",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "addTokenSupply",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "supplyProvider",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfigTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "supplyProviderTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "withdrawTokenSupply",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfigTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "receiver",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "receiverTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "convertToken",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userRveTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenMintAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "generateToken",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userRveTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenMintAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claimRequestedToken",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfigTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userIndexAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenMintAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "userIndexId",
+          "type": "string"
+        },
+        {
+          "name": "userAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "userIndexAccountBump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "updateUser",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "enable",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "updateUserIndex",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userIndexAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "userAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "userIndexId",
+          "type": "string"
+        },
+        {
+          "name": "userIndexAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "enable",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "updateKey",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "mainSigningAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "backAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "config",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "configBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "requestTokenClaim",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "user",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userIndexAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "userRveTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenMintAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "userAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "len",
+          "type": "u8"
+        },
+        {
+          "name": "userIndexId",
+          "type": "string"
+        },
+        {
+          "name": "requestedAmount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "addRveTokenMetadata",
+      "accounts": [
+        {
+          "name": "feeAndRentPayer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "signingAuthority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "rveTokenConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rveTokenMintAccountMetadata",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rveTokenName",
+          "type": "string"
+        },
+        {
+          "name": "rveTokenConfigBump",
+          "type": "u8"
+        },
+        {
+          "name": "rveTokenMintAccountBump",
+          "type": "u8"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "uri",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "RveSonicConfigAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "mainSigningAuthority",
+            "docs": [
+              "program main signing authority"
+            ],
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RveTokenConfigAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "signingAuthority",
+            "docs": [
+              "program signing authority"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "backAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "mint",
+            "type": "publicKey"
+          },
+          {
+            "name": "claimPortionConfigs",
+            "type": {
+              "vec": {
+                "defined": "ClaimPortionConfig"
+              }
+            }
+          },
+          {
+            "name": "currentBalance",
+            "type": "u64"
+          },
+          {
+            "name": "currentRveTokenBalance",
+            "type": "u64"
+          },
+          {
+            "name": "totalAddedSupplyAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalWithdrawSupplyAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalConvertedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalGeneratedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalClaimRequestedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalClaimedRequestedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "minimumConvertAmount",
+            "type": "u64"
+          },
+          {
+            "name": "minimumGenerateAmount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "lastClaimedAt",
+            "type": "i64"
+          },
+          {
+            "name": "totalConvertedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalGeneratedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalClaimRequestedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "totalClaimedRequestedAmount",
+            "type": "u64"
+          },
+          {
+            "name": "currentRequestedTokenAmount",
+            "type": "u64"
+          },
+          {
+            "name": "requestedTokenClaimIndex",
+            "type": "u16"
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserIndexAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lastBlockTimestamp",
+            "docs": [
+              "timestamp when account updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "lastClaimedAt",
+            "type": "i64"
+          },
+          {
+            "name": "createdAt",
+            "type": "i64"
+          },
+          {
+            "name": "userClaimPortions",
+            "type": {
+              "vec": {
+                "defined": "UserClaimPortion"
+              }
+            }
+          },
+          {
+            "name": "enable",
+            "type": "bool"
+          },
+          {
+            "name": "isClaimed",
+            "type": "bool"
+          },
+          {
+            "name": "requestedClaimAmount",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "ClaimPortionConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "duration",
+            "type": "i64"
+          },
+          {
+            "name": "portionPercentage",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserClaimPortion",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "canClaimAt",
+            "type": "i64"
+          },
+          {
+            "name": "claimAmount",
+            "type": "u64"
+          },
+          {
+            "name": "isClaimed",
+            "type": "bool"
+          },
+          {
+            "name": "claimedAt",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "AddTokenSupplyEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "supplyProvider",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ClaimRequestedTokenEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "claimAmount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ConvertTokenEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "GenerateTokenEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "InitializeRveTokenConfigEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "signingAuthority",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "backAuthority",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "rveTokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "claimPortionConfigs",
+          "type": {
+            "vec": {
+              "defined": "ClaimPortionConfig"
+            }
+          },
+          "index": false
+        },
+        {
+          "name": "minimumConvertAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "minimumGenerateAmount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RequestTokenClaimEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "requestedAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "userClaimPortions",
+          "type": {
+            "vec": {
+              "defined": "UserClaimPortion"
+            }
+          },
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateRveTokenConfigEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "claimPortionConfigs",
+          "type": {
+            "vec": {
+              "defined": "ClaimPortionConfig"
+            }
+          },
+          "index": false
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "minimumConvertAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "minimumGenerateAmount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateUserEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "UpdateUserIndexEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "user",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "enable",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u16",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "WithdrawTokenSupplyEvent",
+      "fields": [
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "rveTokenName",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "receiver",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMintAccount",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidMainSigningAuthority",
+      "msg": "Invalid main signing authority"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidSigningAuthority",
+      "msg": "Invalid signing authority"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidBackAuthority",
+      "msg": "Invalid back authority"
+    },
+    {
+      "code": 6003,
+      "name": "ValueIsZero",
+      "msg": "Value is zero"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidLength",
+      "msg": "Invalid length"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidPercentage",
+      "msg": "Invalid percentage"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidPaymentSupply",
+      "msg": "Invalid payment supply"
+    },
+    {
+      "code": 6007,
+      "name": "RveTokenDisable",
+      "msg": "Rve token disable"
+    },
+    {
+      "code": 6008,
+      "name": "UserAccountDisable",
+      "msg": "User account disable"
+    },
+    {
+      "code": 6009,
+      "name": "UserIndexAccountDisable",
+      "msg": "User index account disable"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidUserIndex",
+      "msg": "Invalid user index"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidConvertAmount",
+      "msg": "Invalid convert amount"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidGenerateAmount",
+      "msg": "Invalid generate amount"
+    },
+    {
+      "code": 6013,
+      "name": "CannotClaim",
+      "msg": "Cannot claim"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidTokenAccountAuthority",
+      "msg": "Invalid token account authority"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidTokenAmountForClaimRequest",
+      "msg": "Invalid token amount for claim request"
+    },
+    {
+      "code": 6016,
+      "name": "AlreadyClaimed",
+      "msg": "Already claimed"
+    }
+  ]
+}
