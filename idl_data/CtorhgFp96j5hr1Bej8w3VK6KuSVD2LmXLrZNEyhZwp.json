@@ -1,0 +1,133 @@
+{
+  "version": "0.1.0",
+  "name": "safe_ctor",
+  "instructions": [
+    {
+      "name": "createBackpackSafe",
+      "accounts": [
+        {
+          "name": "creator",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "userKey",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "lambdaKey",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "userRecoveryCreateKey",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "backpackRecoveryCreateKey",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "backpackSafeCreateKey",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userRecoveryMultisig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "backpackRecoveryMultisig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "backpackEmergencyMultisig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "backpackSafeMultisig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "squadsProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "programConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "treasury",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "userRecoveryTimeLock",
+          "type": "u32"
+        },
+        {
+          "name": "backpackRecoveryTimeLock",
+          "type": "u32"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidBackpackEmergencyThreshold",
+      "msg": "Invalid backpack emergency multisig: must be 1/1"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidBackpackEmergencySigner",
+      "msg": "Invalid backpack emergency multisig: incorrect signer"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidBackpackEmergencyAuthority",
+      "msg": "Invalid backpack emergency multisig: has config authority"
+    },
+    {
+      "code": 6003,
+      "name": "UserRecoveryTimeLockTooShort",
+      "msg": "User recovery timelock must be at least 7 days"
+    },
+    {
+      "code": 6004,
+      "name": "BackpackRecoveryTimeLockTooShort",
+      "msg": "Backpack recovery timelock must be at least 7 days after user recovery"
+    },
+    {
+      "code": 6005,
+      "name": "BackpackEmergencyTimeLockTooShort",
+      "msg": "Backpack emergency timelock must be at least equal to backpack recovery"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidBackpackEmergencyTransactionIndex",
+      "msg": "Invalid backpack emergency multisig: has existing transactions"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidBackpackEmergencyStaleIndex",
+      "msg": "Invalid backpack emergency multisig: has stale transactions"
+    }
+  ]
+}

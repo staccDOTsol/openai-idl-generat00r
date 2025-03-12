@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0",
+  "name": "time_check",
+  "instructions": [
+    {
+      "name": "processExpiration",
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "expirationSlot",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "TransactionExpired",
+      "msg": "Transaction has expired"
+    }
+  ]
+}
